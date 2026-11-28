@@ -1,0 +1,294 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,400..700;1,6..12,400..700&display=swap');
+
+:root {
+  --terracota-principal: #C1562E;
+  --terracota-oscuro: #9A4223;
+  --terracota-suave: #FBEBE3;
+  --tinta: #2A211C;
+  --texto-secundario: #7A6A62;
+  --fondo-pagina: #FDFAF7;
+  --superficie: #FFFFFF;
+  --borde: #E8DFD8;
+  --gris-neutro: #F1EDE9;
+  --exito: #2E7D5B;
+  --advertencia: #B7791F;
+  --error: #B4322B;
+  --informativo: #3B6FA8;
+}
+
+
+.contenedor-login-general {
+  width: 100%;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 3fr 4fr;
+  background-color: var(--fondo-pagina);
+  font-family: 'Nunito Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+.contenedor-login-general *,
+.contenedor-login-general *::before,
+.contenedor-login-general *::after {
+  box-sizing: border-box;
+}
+
+
+.seccion-imagen-login {
+  background-color: var(--terracota-suave);
+  padding: 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.contenedor-foto-campus {
+  width: 100%;
+  aspect-ratio: 633 / 337;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(42, 33, 28, 0.05);
+}
+
+.contenedor-foto-campus img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cita-login {
+  margin-top: 2rem;
+}
+
+.texto-cita {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--tinta);
+  margin: 0 0 0.5rem 0;
+  line-height: 1.4;
+}
+
+.autor-cita {
+  font-size: 0.95rem;
+  color: var(--texto-secundario);
+}
+
+
+.seccion-formulario-login {
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.seccion-formulario-login>* {
+  width: 100%;
+  max-width: 490px;
+}
+
+.seccion-formulario-login h2 {
+  font-size: 2rem;
+  color: var(--tinta);
+  margin: 0 0 0.6rem 0;
+  font-weight: 700;
+}
+
+.subtitulo-login {
+  color: var(--texto-secundario);
+  font-size: 0.95rem;
+  margin: 0 0 1.5rem 0;
+  line-height: 1.5;
+}
+
+.mensaje-error-global {
+  background-color: #FDF2F2;
+  border: 1px solid var(--error);
+  color: var(--error);
+  padding: 0.8rem 1rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  margin-bottom: 1.2rem;
+  line-height: 1.4;
+}
+
+.grupo-campo {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.1rem;
+  position: relative;
+}
+
+.grupo-campo label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--texto-secundario);
+  margin-bottom: 0.4rem;
+  letter-spacing: 1px;
+}
+
+.grupo-campo input {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  outline: none;
+  background-color: var(--superficie);
+  color: var(--tinta);
+  font-family: 'Nunito Sans', sans-serif;
+  transition: border-color 0.2s;
+  width: 100%;
+}
+
+.grupo-campo input:focus {
+  border-color: var(--terracota-principal);
+}
+
+.input-password-contenedor {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-password-contenedor input {
+  padding-right: 4.5rem;
+}
+
+.boton-mostrar-pass {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  color: var(--terracota-principal);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.boton-mostrar-pass:hover {
+  text-decoration: underline;
+}
+
+.texto-error-campo {
+  font-size: 0.8rem;
+  color: var(--error);
+  margin-top: 0.3rem;
+}
+
+.fila-opciones-login {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0.5rem 0 1.5rem 0;
+  font-size: 0.9rem;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--tinta);
+  cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+  accent-color: var(--terracota-principal);
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.enlace-recuperar {
+  color: var(--terracota-principal);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.enlace-recuperar:hover {
+  text-decoration: underline;
+}
+
+.boton-ingresar {
+  background-color: var(--terracota-principal);
+  color: white;
+  border: none;
+  width: 100%;
+  padding: 0.85rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  text-align: center;
+}
+
+.boton-ingresar:hover {
+  background-color: var(--terracota-oscuro);
+}
+
+.boton-ingresar:disabled {
+  opacity: 0.85;
+}
+
+.boton-verificando {
+  background-color: var(--terracota-oscuro) !important;
+  cursor: wait !important;
+}
+
+.contenido-cargando {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid white;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.pie-registro-link {
+  text-align: center;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: var(--texto-secundario);
+}
+
+.pie-registro-link a {
+  color: var(--terracota-principal);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.pie-registro-link a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+  .contenedor-login-general {
+    grid-template-columns: 1fr;
+  }
+
+  .seccion-imagen-login {
+    display: none;
+  }
+
+  .seccion-formulario-login {
+    padding: 2rem;
+  }
+}

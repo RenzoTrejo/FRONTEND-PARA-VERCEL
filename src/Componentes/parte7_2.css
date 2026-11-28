@@ -1,0 +1,754 @@
+
+/* =========================================
+   PUNTO 7.2 - DETALLE DEL REPORTE
+   Basado en el mockup de la página 40
+   ========================================= */
+
+.detalle-reporte {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0 0 12px;
+  color: #2A211C;
+  font-family: "Nunito Sans", sans-serif;
+  box-sizing: border-box;
+}
+
+.detalle-reporte *,
+.detalle-reporte *::before,
+.detalle-reporte *::after {
+  box-sizing: border-box;
+}
+
+/* MIGAS DE NAVEGACIÓN */
+
+.detalle-migas {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0 0 8px;
+  color: #7A6A62;
+  font-size: 10px;
+}
+
+.detalle-migas button {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #C1562E;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.detalle-migas button:hover {
+  text-decoration: underline;
+}
+
+/* ENCABEZADO */
+
+.detalle-encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 8px;
+  padding: 0 6px;
+}
+
+.detalle-titulo-principal {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  min-width: 0;
+}
+
+.detalle-encabezado h1 {
+  margin: 0;
+  color: #2A211C;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.detalle-encabezado > p {
+  margin: 0;
+  color: #7A6A62;
+  font-size: 10px;
+  text-align: right;
+}
+
+/* ESTADO DEL REPORTE */
+
+.detalle-encabezado .estado {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.detalle-encabezado .estado-nuevo {
+  background: #E6F0FA;
+  color: #3B6FA8;
+}
+
+.detalle-encabezado .estado-en-revisión {
+  background: #FFF1D6;
+  color: #925F18;
+}
+
+.detalle-encabezado .estado-resuelto {
+  background: #E5F3EB;
+  color: #2E7D5B;
+}
+
+.detalle-encabezado .estado-descartado {
+  background: #F1EDE9;
+  color: #7A6A62;
+}
+
+/* DISTRIBUCIÓN DE LAS COLUMNAS */
+
+.detalle-columnas {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 2.08fr) minmax(280px, 0.92fr);
+  gap: 13px;
+  align-items: start;
+}
+
+.detalle-columna-principal,
+.detalle-columna-lateral {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  width: 100%;
+}
+
+/* TARJETAS GENERALES */
+
+.detalle-tarjeta {
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid #E8DFD8;
+  border-radius: 8px;
+  background: #FFFFFF;
+}
+
+.detalle-tarjeta h2 {
+  margin: 0 0 8px;
+  color: #2A211C;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.detalle-tarjeta h3 {
+  margin: 0 0 4px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.detalle-tarjeta p {
+  color: #7A6A62;
+}
+
+/* TÍTULOS PRINCIPALES DE LAS TARJETAS */
+
+.tarjeta-elemento > h2,
+.tarjeta-resolucion > h2 {
+  margin-bottom: 8px;
+  color: #C1562E;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* ELEMENTO REPORTADO */
+
+.producto-reportado {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  min-width: 0;
+  padding: 7px;
+  border: 1px solid #E8DFD8;
+  border-radius: 7px;
+  background: #FDFAF7;
+}
+
+.producto-imagen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 76px;
+  padding: 8px;
+  border-radius: 5px;
+  background: repeating-linear-gradient(
+    45deg,
+    #F0E8E2,
+    #F0E8E2 6px,
+    #FAF6F2 6px,
+    #FAF6F2 12px
+  );
+  color: #9B8A80;
+  font-size: 9px;
+  text-align: center;
+}
+
+.producto-informacion {
+  min-width: 0;
+}
+
+.producto-informacion h3 {
+  margin: 0 0 4px;
+  color: #2A211C;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.producto-informacion > p {
+  margin: 0 0 6px;
+  color: #7A6A62;
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+/* PRECIO Y ADVERTENCIA */
+
+.producto-precio-fila {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid #E8DFD8;
+}
+
+.producto-precio {
+  color: #2A211C;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.producto-alerta {
+  color: #B87518;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+/* INFORMACIÓN DEL VENDEDOR */
+
+.producto-vendedor-fila {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding-top: 7px;
+}
+
+.avatar-detalle {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid #F0D8CC;
+  border-radius: 50%;
+  background: #FBEBE3;
+  color: #A34727;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.producto-vendedor-fila > div,
+.reportante-fila > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.producto-vendedor-fila strong,
+.reportante-fila strong {
+  color: #2A211C;
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.producto-vendedor-fila span:not(.avatar-detalle),
+.reportante-fila div span {
+  color: #7A6A62;
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.enlace-detalle {
+  flex-shrink: 0;
+  padding: 4px 0 4px 8px;
+  border: none;
+  background: transparent;
+  color: #C1562E;
+  font-size: 9px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.enlace-detalle:hover {
+  color: #9A4223;
+  text-decoration: underline;
+}
+
+/* MOTIVO Y DESCRIPCIÓN */
+
+.motivo-descripcion {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 0 8px;
+  border-bottom: 1px solid #E8DFD8;
+}
+
+.detalle-etiqueta-superior {
+  display: block;
+  color: #7A6A62;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.motivo-descripcion > strong {
+  color: #2A211C;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.motivo-descripcion > p {
+  margin: 0;
+  color: #7A6A62;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* REPORTANTE */
+
+.reportante-fila {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding-top: 7px;
+}
+
+.insignia-confiable {
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: 5px 9px;
+  border-radius: 99px;
+  background: #E5F3EB;
+  color: #2E7D5B;
+  font-size: 8px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* RESOLUCIÓN */
+
+.tarjeta-resolucion > h2 {
+  margin-bottom: 8px;
+}
+
+.detalle-etiqueta {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 0;
+  color: #2A211C;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.detalle-etiqueta textarea,
+.detalle-tarjeta > textarea {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  padding: 10px;
+  border: 1px solid #E8DFD8;
+  border-radius: 6px;
+  background: #FFFFFF;
+  color: #2A211C;
+  font-family: inherit;
+  font-size: 9px;
+  font-weight: 400;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.detalle-etiqueta textarea:focus,
+.detalle-tarjeta > textarea:focus {
+  outline: 1px solid #C1562E;
+  border-color: #C1562E;
+}
+
+.detalle-etiqueta textarea::placeholder {
+  color: #9B8A80;
+}
+
+.resolucion-pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.resolucion-pie > p {
+  margin: 0;
+  color: #7A6A62;
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+/* BOTONES DE RESOLUCIÓN */
+
+.detalle-acciones {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.detalle-acciones button {
+  padding: 7px 11px;
+  border: 1px solid #E8DFD8;
+  border-radius: 5px;
+  background: #FFFFFF;
+  color: #2A211C;
+  font-family: inherit;
+  font-size: 9px;
+  line-height: 1.3;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.detalle-acciones .boton-retirar {
+  border-color: #B92E27;
+  background: #B92E27;
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.detalle-acciones .boton-retirar:hover {
+  border-color: #98231E;
+  background: #98231E;
+}
+
+.detalle-acciones .boton-bloquear {
+  border-color: #C1562E;
+  background: #FFFFFF;
+  color: #C1562E;
+}
+
+.detalle-acciones .boton-bloquear:hover {
+  background: #FBEBE3;
+}
+
+.detalle-acciones .boton-descartar {
+  border-color: #E8DFD8;
+  background: #FFFFFF;
+  color: #5F514A;
+}
+
+.detalle-acciones .boton-descartar:hover {
+  border-color: #B9A69A;
+  background: #F7F2EE;
+}
+
+/* PANEL LATERAL */
+
+.tarjeta-historial,
+.tarjeta-otros-reportes,
+.tarjeta-estados {
+  padding: 10px 8px;
+}
+
+.tarjeta-historial h2,
+.tarjeta-otros-reportes h2,
+.tarjeta-estados h2 {
+  margin-bottom: 10px;
+  color: #7A6A62;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+/* HISTORIAL */
+
+.historial-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 0 8px 15px;
+  border: 0;
+}
+
+.historial-item:last-child {
+  padding-bottom: 0;
+}
+
+.historial-item::before {
+  position: absolute;
+  top: 3px;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #7A6A62;
+  content: "";
+}
+
+.historial-rojo::before {
+  background: #B92E27;
+}
+
+.historial-ambar::before {
+  background: #B87518;
+}
+
+.historial-azul::before {
+  background: #3B6FA8;
+}
+
+.historial-gris::before {
+  background: #7A6A62;
+}
+
+.historial-item strong {
+  color: #2A211C;
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.historial-item span {
+  color: #7A6A62;
+  font-size: 8px;
+  line-height: 1.4;
+}
+
+/* OTROS REPORTES DEL USUARIO */
+
+.otro-reporte {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  margin-bottom: 6px;
+  padding: 8px;
+  border: 1px solid #E8DFD8;
+  border-radius: 6px;
+  font-size: 8px;
+}
+
+.otro-reporte strong {
+  flex-shrink: 0;
+  color: #2A211C;
+  white-space: nowrap;
+}
+
+.otro-reporte > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.4;
+}
+
+.mini-estado {
+  display: inline-block;
+  flex-shrink: 0;
+  padding: 4px 7px;
+  border-radius: 99px;
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.mini-nuevo {
+  background: #E6F0FA;
+  color: #3B6FA8;
+}
+
+.mini-revision {
+  background: #FFF1D6;
+  color: #925F18;
+}
+
+.mini-resuelto {
+  background: #E5F3EB;
+  color: #2E7D5B;
+}
+
+.mini-descartado {
+  background: #F1EDE9;
+  color: #7A6A62;
+}
+
+/* ALERTA DE REPORTES */
+
+.alerta-reportes {
+  margin: 7px 0 0;
+  padding: 10px;
+  border: 1px solid #D9A24B;
+  border-radius: 6px;
+  background: #FBF0DD;
+  color: #7A6A62;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.alerta-reportes strong {
+  color: #B87518;
+}
+
+/* LEYENDA DE ESTADOS */
+
+.estados-leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+.tarjeta-estados > p {
+  margin: 0;
+  color: #7A6A62;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+/* PANTALLAS MEDIANAS */
+
+@media (max-width: 1100px) {
+  .detalle-columnas {
+    grid-template-columns: minmax(0, 1.6fr) minmax(250px, 0.9fr);
+    gap: 10px;
+  }
+
+  .producto-reportado {
+    grid-template-columns: 85px minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .producto-imagen {
+    height: 75px;
+  }
+
+  .resolucion-pie {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .detalle-acciones {
+    width: 100%;
+  }
+}
+
+/* CELULARES */
+
+@media (max-width: 760px) {
+  .detalle-encabezado {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0;
+  }
+
+  .detalle-encabezado > p {
+    text-align: left;
+    white-space: normal;
+  }
+
+  .detalle-encabezado h1 {
+    font-size: 20px;
+  }
+
+  .detalle-columnas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .detalle-columna-principal,
+  .detalle-columna-lateral {
+    gap: 10px;
+  }
+
+  .producto-reportado {
+    grid-template-columns: 75px minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .producto-imagen {
+    height: 70px;
+  }
+
+  .producto-vendedor-fila {
+    flex-wrap: wrap;
+  }
+
+  .enlace-detalle {
+    margin-left: 36px;
+    padding-left: 0;
+  }
+
+  .reportante-fila {
+    flex-wrap: wrap;
+  }
+
+  .insignia-confiable {
+    margin-left: 36px;
+  }
+
+  .detalle-acciones {
+    justify-content: flex-start;
+  }
+
+  .detalle-acciones button {
+    white-space: normal;
+  }
+}
+
+/* CELULARES PEQUEÑOS */
+
+@media (max-width: 420px) {
+  .detalle-tarjeta {
+    padding: 10px;
+  }
+
+  .producto-reportado {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .producto-imagen {
+    height: 100px;
+  }
+
+  .producto-precio-fila {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .otro-reporte {
+    flex-wrap: wrap;
+  }
+}

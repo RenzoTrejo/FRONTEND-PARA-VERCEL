@@ -1,0 +1,338 @@
+
+.usuarios-pantalla {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 8px 6px 12px;
+  color: #2A211C;
+  font-family: "Nunito Sans", sans-serif;
+}
+
+/* Encabezado */
+.usuarios-encabezado {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 10px;
+}
+
+.usuarios-encabezado h1 {
+  margin: 0 0 4px;
+  color: #2A211C;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.usuarios-encabezado p {
+  margin: 0;
+  color: #7A6A62;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+/* Filtros de carrera y reputación */
+.usuarios-selectores {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.usuarios-selectores select {
+  max-width: 100%;
+  padding: 6px 9px;
+  border: 1px solid #E8DFD8;
+  border-radius: 5px;
+  background: #FFFFFF;
+  color: #2A211C;
+  font-family: inherit;
+  font-size: 9px;
+  cursor: pointer;
+}
+
+/* Filtros por estado */
+.usuarios-filtros {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 9px;
+}
+
+.usuarios-filtros button {
+  padding: 5px 10px;
+  border: 1px solid #E8DFD8;
+  border-radius: 20px;
+  background: #FFFFFF;
+  color: #2A211C;
+  font-family: inherit;
+  font-size: 9px;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.usuarios-filtros button:hover {
+  border-color: #E8B8A4;
+  background: #FBF0EA;
+}
+
+.usuarios-filtros button.usuario-filtro-activo {
+  border-color: #C1562E;
+  background: #FBEBE3;
+  color: #C1562E;
+  font-weight: 700;
+}
+
+/* Contenedor de la tabla */
+.usuarios-tabla-contenedor {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #E8DFD8;
+  border-radius: 8px;
+  background: #FFFFFF;
+}
+
+.usuarios-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+  font-size: 9px;
+}
+
+/* Encabezados */
+.usuarios-tabla th {
+  padding: 7px 10px;
+  background: #FDFAF7;
+  color: #7A6A62;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+/* Celdas */
+.usuarios-tabla td {
+  padding: 4px 10px;
+  border-top: 1px solid #E8DFD8;
+  color: #2A211C;
+  font-size: 9px;
+  line-height: 1.25;
+  vertical-align: middle;
+}
+
+.usuarios-tabla tbody tr {
+  height: 27px;
+  background: #FFFFFF;
+  transition: background-color 0.15s ease;
+}
+
+.usuarios-tabla tbody tr:hover {
+  background: #FBEAE2;
+}
+
+/* Usuario y correo */
+.usuarios-tabla td:first-child {
+  font-weight: 700;
+}
+
+.usuarios-tabla td:nth-child(2) {
+  white-space: nowrap;
+}
+
+/* Columna de acciones */
+.usuarios-tabla th:last-child,
+.usuarios-tabla td:last-child {
+  width: 88px;
+  padding-right: 12px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Etiquetas de estado */
+.usuario-estado {
+  display: inline-block;
+  padding: 3px 7px;
+  border-radius: 20px;
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.usuario-activo {
+  background: #E5F3EB;
+  color: #2E7D5B;
+}
+
+.usuario-reportado {
+  background: #FFF1D6;
+  color: #925F18;
+}
+
+.usuario-bloqueado {
+  background: #FBE7E5;
+  color: #B92E27;
+}
+
+/* Botón Acciones */
+.usuarios-tabla .usuario-accion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  margin: 0;
+  padding: 4px 0;
+  border: none;
+  background: transparent;
+  color: #7A6A62;
+  font-family: inherit;
+  font-size: 9px;
+  font-weight: 400;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.usuarios-tabla .usuario-accion::after {
+  content: "▾";
+  font-size: 8px;
+}
+
+.usuarios-tabla .usuario-accion:hover,
+.usuarios-tabla .usuario-accion[aria-expanded="true"] {
+  color: #C1562E;
+  font-weight: 700;
+}
+
+/* No resaltar Acciones permanentemente en usuarios reportados */
+.usuarios-tabla tbody tr.usuario-con-reportes .usuario-accion {
+  color: #7A6A62;
+  font-weight: 400;
+}
+
+.usuarios-tabla tbody tr.usuario-con-reportes .usuario-accion:hover {
+  color: #C1562E;
+  font-weight: 700;
+}
+
+/* Menú desplegable de acciones */
+.usuario-acciones-contenedor {
+  position: relative;
+  display: inline-flex;
+  justify-content: flex-end;
+}
+
+.usuario-menu-acciones {
+  position: absolute;
+  top: calc(100% + 5px);
+  right: 0;
+  z-index: 20;
+  min-width: 165px;
+  padding: 5px;
+  border: 1px solid #E8DFD8;
+  border-radius: 7px;
+  background: #FFFFFF;
+  box-shadow: 0 5px 16px rgba(42, 33, 28, 0.12);
+}
+
+.usuario-menu-acciones button {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: #2A211C;
+  font-family: inherit;
+  font-size: 10px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.usuario-menu-acciones button:hover {
+  background: #FBF0EA;
+  color: #C1562E;
+}
+
+.usuario-menu-acciones button.accion-peligrosa {
+  color: #B92E27;
+}
+
+.usuario-menu-acciones button.accion-peligrosa:hover {
+  background: #FBE7E5;
+}
+
+/* Paginación */
+.usuarios-paginacion {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.usuarios-paginacion span {
+  margin-right: 6px;
+  color: #7A6A62;
+  font-size: 9px;
+}
+
+.usuarios-paginacion button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid #E8DFD8;
+  border-radius: 5px;
+  background: #FFFFFF;
+  color: #2A211C;
+  font-family: inherit;
+  font-size: 9px;
+  cursor: pointer;
+}
+
+.usuarios-paginacion button:hover:not(:disabled):not(.usuario-pagina-activa) {
+  border-color: #C1562E;
+  color: #C1562E;
+}
+
+.usuarios-paginacion button.usuario-pagina-activa {
+  border-color: #C1562E;
+  background: #C1562E;
+  color: #FFFFFF;
+}
+
+.usuarios-paginacion button:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+
+/* Ajustes para pantallas pequeñas */
+@media (max-width: 800px) {
+  .usuarios-encabezado {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .usuarios-selectores {
+    justify-content: flex-start;
+    margin-left: 0;
+  }
+
+  .usuarios-tabla {
+    min-width: 850px;
+  }
+}

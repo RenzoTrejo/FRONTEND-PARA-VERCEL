@@ -1,0 +1,376 @@
+:root {
+  --terracota-principal: #C1562E;
+  --terracota-oscuro: #9A4223;
+  --terracota-suave: #FBEBE3;
+
+  --tinta: #2A211C;
+  --texto-secundario: #7A6A62;
+  --fondo-pagina: #FDFAF7;
+  --superficie: #FFFFFF;
+  --borde: #E8DFD8;
+  --gris-neutro: #F1EDE9;
+
+  --rol-visitante: #3B6FA8;
+  --rol-usuario: #C1562E;
+  --rol-admin: #2A211C;
+
+  --fuente-principal: 'Nunito Sans', sans-serif;
+
+  --border-radius-tarjeta: 12px;
+  --border-radius-boton: 8px;
+  --border-radius-chip: 999px;
+  --sombra-soft: 0 2px 8px rgba(42, 33, 28, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  width: 100%;
+  font-family: var(--fuente-principal);
+  background-color: var(--fondo-pagina);
+  color: var(--tinta);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.layout-contenedor {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.layout-cabecera-principal {
+  background-color: var(--superficie);
+  border-bottom: 1px solid var(--borde);
+  box-shadow: var(--sombra-soft);
+  width: 100%;
+}
+
+.layout-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 48px;
+  width: 100%;
+  gap: 24px;
+}
+
+.nav-izquierdo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap; 
+}
+
+.cuadrado-terracota {
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  background-color: var(--terracota-principal);
+  border-radius: 7px;
+  flex-shrink: 0;
+}
+
+.nav-izquierdo a {
+  text-decoration: none;
+  color: var(--tinta);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* 1. NAVEGACIÓN VISITANTE (Una sola línea en la cabecera) */
+.nav-centro-visitante {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  margin-right: auto; /* Empuja los botones de ingresar/registro a la derecha */
+}
+
+.nav-centro-visitante a {
+  text-decoration: none;
+  color: var(--texto-secundario);
+  font-weight: 600;
+  font-size: 15px;
+  transition: color 0.2s ease;
+}
+
+.nav-centro-visitante a:hover {
+  color: var(--terracota-principal);
+}
+
+/* 2. BUSCADOR CENTRAL (Se activa en Usuario o Administrador) */
+.nav-buscador {
+  flex: 1;
+  max-width: 450px;
+  margin-right: auto;
+}
+
+.nav-buscador input {
+  width: 100%;
+  padding: 10px 16px;
+  border: 1px solid var(--borde);
+  border-radius: var(--border-radius-boton);
+  background-color: var(--fondo-pagina);
+  font-size: 14px;
+  color: var(--tinta);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.nav-buscador input:focus {
+  border-color: var(--terracota-principal);
+}
+
+/* 3. SUB-BARRA INFERIOR (Para Usuario y Administrador) */
+.layout-subnav {
+  border-top: 1px solid var(--borde);
+  background-color: var(--superficie);
+}
+
+.subnav-admin-fondo {
+  background-color: var(--tinta) !important;
+  border-top: none;
+}
+
+/* Sub-barra de Usuario */
+.nav-centro-usuario {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 12px 48px;
+  overflow-x: auto;
+  background-color: #FAFAFA;
+}
+
+.nav-centro-usuario a {
+  text-decoration: none;
+  color: var(--texto-secundario);
+  font-weight: 600;
+  font-size: 15px;
+  padding-bottom: 4px;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+
+.nav-centro-usuario a:hover,
+.nav-centro-usuario a.activo {
+  color: var(--terracota-principal);
+  border-bottom: 2px solid var(--terracota-principal);
+}
+
+/* Sub-barra de Administrador */
+.nav-centro-admin {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 12px 48px;
+  overflow-x: auto;
+  background-color: var(--tinta);
+}
+
+.nav-centro-admin a {
+  text-decoration: none;
+  color: #B5A8A2;
+  font-weight: 600;
+  font-size: 15px;
+  padding-bottom: 4px;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+
+.nav-centro-admin a:hover,
+.nav-centro-admin a.activo {
+  color: var(--superficie);
+  border-bottom: 2px solid var(--terracota-principal);
+}
+
+/* 4. BLOQUE DERECHO (Badges y botones) */
+.nav-derecho {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  white-space: nowrap;
+}
+
+.rango {
+  background-color: #DDE8F3;
+  color: var(--rol-visitante);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 13px;
+  border-radius: var(--border-radius-chip);
+  letter-spacing: 0.5px;
+}
+
+.rango.rango-usuario {
+  background-color: var(--terracota-principal);
+  color: var(--superficie);
+}
+
+.rango.rango-admin {
+  background-color: var(--tinta);
+  color: var(--superficie);
+}
+
+.logeo {
+  text-decoration: none;
+  color: var(--terracota-principal);
+  font-weight: 600;
+  font-size: 15px;
+  padding: 8px;
+  transition: color 0.2s ease;
+}
+
+.logeo:hover {
+  color: var(--terracota-oscuro);
+}
+
+.registro, .boton-publicar-aviso {
+  text-decoration: none;
+  background-color: var(--terracota-principal);
+  color: var(--superficie);
+  font-weight: 600;
+  font-size: 15px;
+  padding: 9px 18px;
+  border-radius: var(--border-radius-boton);
+  transition: background-color 0.2s ease;
+  display: inline-block;
+}
+
+.registro:hover, .boton-publicar-aviso:hover {
+  background-color: var(--terracota-oscuro);
+}
+
+/* 5. AVATAR Y MENÚ CERRAR SESIÓN */
+.contenedor-perfil-menu {
+  position: relative;
+  cursor: pointer;
+}
+
+.perfil-usuario-trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 8px;
+  border-radius: var(--border-radius-boton);
+  transition: background-color 0.2s;
+}
+
+.perfil-usuario-trigger:hover {
+  background-color: var(--gris-neutro);
+}
+
+.avatar-iniciales {
+  width: 36px;
+  height: 36px;
+  background-color: var(--terracota-suave);
+  color: var(--terracota-principal);
+  border: 1px solid var(--terracota-principal);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.nombre-usuario-nav {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--tinta);
+}
+
+.flecha-menu {
+  font-size: 10px;
+  color: var(--texto-secundario);
+}
+
+.menu-desplegable-sesion {
+  position: absolute;
+  right: 0;
+  top: 48px;
+  background-color: var(--superficie);
+  border: 1px solid var(--borde);
+  box-shadow: var(--sombra-soft);
+  border-radius: var(--border-radius-boton);
+  width: 160px;
+  z-index: 100;
+  padding: 6px 0;
+}
+
+.opcion-cerrar-sesion {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--tinta);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.opcion-cerrar-sesion:hover {
+  background-color: var(--gris-neutro);
+  color: var(--terracota-principal);
+}
+
+/* 6. MAIN Y PIE DE PÁGINA */
+.layout-main {
+  flex: 1;
+  width: 100%;
+}
+
+.pie-pagina {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 48px;
+  background-color: var(--superficie);
+  border-top: 1px solid var(--borde);
+  margin-top: auto;
+  width: 100%;
+}
+
+.letras-pie {
+  margin: 0;
+  color: var(--texto-secundario);
+  font-size: 14px;
+}
+
+.bloque-der-pie {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  white-space: nowrap;
+}
+
+.bloque-der-pie a {
+  text-decoration: none;
+  color: var(--terracota-principal);
+  font-weight: 600;
+  font-size: 14px;
+  transition: color 0.2s ease;
+}
+
+.bloque-der-pie a:hover {
+  color: var(--terracota-oscuro);
+}
+
+@media (max-width: 900px) {
+  .layout-cabecera {
+    padding: 14px 20px;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .nav-centro-visitante, .nav-centro-usuario, .nav-centro-admin {
+    padding: 12px 20px;
+  }
+}

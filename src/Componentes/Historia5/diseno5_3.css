@@ -1,0 +1,232 @@
+
+.mis-acuerdos-contenedor {
+  width: 100%;
+  max-width: 1100px; 
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+.cabecera-acuerdos {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 32px;
+}
+
+.titulos-cabecera h1 {
+  font-size: 28px;
+  font-weight: 800;
+  margin: 0 0 4px 0;
+  color: var(--tinta);
+}
+
+.subtitulo-gris {
+  margin: 0;
+  font-size: 14px;
+  color: var(--texto-secundario);
+}
+
+.filtros-estado {
+  display: flex;
+  gap: 12px;
+}
+
+.chip-filtro {
+  background-color: transparent;
+  border: 1px solid var(--borde);
+  color: var(--texto-secundario);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.chip-filtro.activo {
+  background-color: var(--superficie);
+  border-color: var(--terracota);
+  color: var(--terracota);
+}
+
+.titulo-seccion-lista {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--texto-secundario);
+  letter-spacing: 0.8px;
+  margin: 0 0 16px 0;
+  text-transform: uppercase;
+}
+
+.lista-tarjetas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.tarjeta-acuerdo {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto auto; 
+  align-items: center;
+  gap: 24px;
+  background-color: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  padding: 16px 20px;
+}
+
+.cuadrado-rosa-placeholder {
+  width: 60px;
+  height: 60px;
+  background-color: #F472B6;
+  border-radius: 6px;
+}
+
+.info-tarjeta {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.info-tarjeta h4 {
+  margin: 0 0 4px 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--tinta);
+}
+
+.detalle-secundario {
+  margin: 0 0 4px 0;
+  font-size: 12px;
+  color: var(--texto-secundario);
+}
+
+.detalle-encuentro {
+  margin: 0;
+  font-size: 12px;
+  color: var(--texto-secundario);
+}
+
+.detalle-encuentro.resaltado {
+  font-weight: 800;
+  color: var(--tinta);
+}
+
+.precio-tarjeta h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--tinta);
+}
+
+
+.estado-tarjeta {
+  min-width: 140px;
+  text-align: center;
+}
+
+.badge-estado {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 6px 14px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.badge-azul { background-color: #EFF6FF; color: #1D4ED8; }
+.badge-amarillo { background-color: #FEF3C7; color: #B45309; }
+.badge-verde-claro { background-color: #ECFDF5; color: #047857; }
+.badge-rojo { background-color: #FEF2F2; color: #B91C1C; }
+
+
+.accion-tarjeta {
+  display: flex;
+  flex-direction: row; 
+  gap: 8px;            
+  align-items: center;
+  justify-content: flex-end;
+  min-width: max-content;
+}
+
+
+.btn-terracota-solido {
+  background-color: #C1562E; 
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px solid #C1562E;
+  cursor: pointer;
+}
+
+.btn-verde-solido {
+  background-color: #2E7D5B; 
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px solid #2E7D5B;
+  cursor: pointer;
+}
+
+.btn-borde-terracota {
+  background-color: #FFFFFF;
+  color: #C1562E; 
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px solid #C1562E;
+  cursor: pointer;
+}
+
+.btn-borde-gris {
+  background-color: #FFFFFF;
+  color: #7A6A62;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px solid #D1D5DB;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-borde-gris:hover {
+  background-color: #F3F4F6;
+}
+
+.btn-terracota-solido { transition: background-color 0.2s ease; }
+.btn-terracota-solido:hover { background-color: #A04726; }
+
+.btn-verde-solido { transition: background-color 0.2s ease; }
+.btn-verde-solido:hover { background-color: #225C43; }
+
+.btn-borde-terracota { transition: background-color 0.2s ease; }
+.btn-borde-terracota:hover { background-color: #FBEBE3; }
+
+.btn-borde-gris { transition: background-color 0.2s ease; }
+.btn-borde-gris:hover { background-color: #F3F4F6; }
+
+.imagen-tarjeta-acuerdo {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.imagen-producto-detalle {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+}

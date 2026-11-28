@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,400..700;1,6..12,400..700&display=swap');
+
+:root {
+  --terracota-principal: #C1562E;
+  --terracota-oscuro: #9A4223;
+  --terracota-suave: #FBEBE3;
+  --tinta: #2A211C;
+  --texto-secundario: #7A6A62;
+  --fondo-pagina: #FDFAF7;
+  --superficie: #FFFFFF;
+  --borde: #E8DFD8;
+  --gris-neutro: #F1EDE9;
+  --exito: #2E7D5B;
+  --advertencia: #B7791F;
+  --error: #B4322B;
+  --informativo: #3B6FA8;
+
+  --radio-boton: 8px;
+}
+
+.contenedor-error-404 {
+  min-height: 65vh;
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: 'Nunito Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--tinta);
+  box-sizing: border-box;
+}
+
+.contenedor-error-404 *,
+.contenedor-error-404 *::before,
+.contenedor-error-404 *::after {
+  box-sizing: border-box;
+}
+
+
+.numero-404 {
+  margin: 0 0 0.6rem 0;
+  font-size: 7.5rem;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -2px;
+  color: var(--terracota-principal);
+}
+
+.contenedor-error-404 h1 {
+  font-size: 2rem;
+  line-height: 2.25rem;
+  font-weight: 700;
+  color: var(--tinta);
+  margin: 0 0 0.85rem 0;
+}
+
+.texto-error-404 {
+  max-width: 640px;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--texto-secundario);
+  margin: 0 0 1.75rem 0;
+}
+
+
+.acciones-error-404 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+}
+
+.boton-ir-catalogo {
+  display: inline-block;
+  background-color: var(--terracota-principal);
+  color: #FFFFFF;
+  border: none;
+  border-radius: var(--radio-boton);
+  padding: 0.7rem 1.4rem;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.boton-ir-catalogo:hover {
+  background-color: var(--terracota-oscuro);
+}
+
+.boton-volver-atras {
+  background: none;
+  border: none;
+  padding: 0.7rem 0.4rem;
+  color: var(--terracota-principal);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.boton-volver-atras:hover {
+  text-decoration: underline;
+}
+
+.boton-ir-catalogo:focus-visible,
+.boton-volver-atras:focus-visible {
+  outline: 2px solid var(--terracota-principal);
+  outline-offset: 2px;
+}
+
+@media (max-width: 520px) {
+  .numero-404 {
+    font-size: 5.5rem;
+  }
+  .contenedor-error-404 h1 {
+    font-size: 1.5rem;
+    line-height: 1.75rem;
+  }
+}

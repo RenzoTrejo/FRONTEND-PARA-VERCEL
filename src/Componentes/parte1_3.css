@@ -1,0 +1,387 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,400..700;1,6..12,400..700&display=swap');
+
+:root {
+    --terracota-principal: #C1562E;
+    --terracota-oscuro: #9A4223;
+    --terracota-suave: #FBEBE3;
+    --tinta: #2A211C;
+    --texto-secundario: #7A6A62;
+    --fondo-pagina: #FDFAF7;
+    --superficie: #FFFFFF;
+    --borde: #E8DFD8;
+    --gris-neutro: #F1EDE9;
+    --exito: #2E7D5B;
+    --advertencia: #B7791F;
+    --error: #B4322B;
+    --informativo: #3B6FA8;
+
+    --radio-tarjeta: 12px;
+    --radio-boton: 8px;
+    --sombra: 0 2px 8px rgba(42, 33, 28, 0.08);
+}
+
+.contenedor-recuperacion-general {
+    width: 100%;
+    padding: 4.5rem 1rem 3rem;
+    display: flex;
+    justify-content: center;
+    background-color: var(--fondo-pagina);
+    font-family: 'Nunito Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--tinta);
+    box-sizing: border-box;
+}
+
+.contenedor-recuperacion-general *,
+.contenedor-recuperacion-general *::before,
+.contenedor-recuperacion-general *::after {
+    box-sizing: border-box;
+}
+
+.columna-recuperacion {
+    width: 100%;
+    max-width: 640px;
+}
+
+/* ===== Encabezado de pasos ===== */
+.titulo-superior-recuperacion {
+    display: none;
+    margin: 0 0 0.6rem 0;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--texto-secundario);
+}
+
+.pasos-recuperacion {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 1.25rem;
+}
+
+.paso-barra {
+    height: 4px;
+    border-radius: 2px;
+    background-color: var(--borde);
+    margin-bottom: 0.55rem;
+    transition: background-color 0.2s;
+}
+
+.paso-item.completado .paso-barra {
+    background-color: var(--terracota-principal);
+}
+
+.paso-etiqueta {
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    color: var(--texto-secundario);
+}
+
+.paso-item.actual .paso-etiqueta {
+    color: var(--terracota-principal);
+    font-weight: 700;
+}
+
+/* ===== Tarjeta ===== */
+.tarjeta-recuperacion {
+    background-color: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-tarjeta);
+    box-shadow: var(--sombra);
+    padding: 2.6rem;
+}
+
+.seccion-paso h2 {
+    font-size: 1.75rem;
+    line-height: 2rem;
+    font-weight: 700;
+    color: var(--tinta);
+    margin: 0 0 0.6rem 0;
+}
+
+.subtitulo-recuperacion {
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    color: var(--texto-secundario);
+    margin: 0 0 1.25rem 0;
+}
+
+/* ===== Campos ===== */
+.grupo-campo {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1rem;
+}
+
+.grupo-campo label {
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--texto-secundario);
+    margin-bottom: 0.4rem;
+}
+
+.grupo-campo input {
+    width: 100%;
+    padding: 0.55rem 0.85rem;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-boton);
+    background-color: var(--superficie);
+    color: var(--tinta);
+    font-family: inherit;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.grupo-campo input::placeholder {
+    color: #B3A69E;
+}
+
+.grupo-campo input:focus {
+    border-color: var(--terracota-principal);
+    box-shadow: 0 0 0 3px rgba(193, 86, 46, 0.12);
+}
+
+/* Correo bloqueado: se ve normal, pero no se puede modificar */
+.grupo-campo input.input-bloqueado {
+    cursor: default;
+}
+
+.grupo-campo input.input-bloqueado:focus {
+    border-color: var(--borde);
+    box-shadow: none;
+}
+
+.input-password-contenedor {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-password-contenedor input {
+    padding-right: 5rem;
+}
+
+.boton-mostrar-pass {
+    position: absolute;
+    right: 0.9rem;
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--terracota-principal);
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.boton-mostrar-pass:hover {
+    text-decoration: underline;
+}
+
+/* Indicador de seguridad de la contraseña */
+.indicadores-fortaleza-barra {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+    margin-top: 0.6rem;
+}
+
+.segmento-fortaleza {
+    height: 5px;
+    border-radius: 3px;
+    background-color: var(--borde);
+    transition: background-color 0.2s;
+}
+
+.segmento-fortaleza.lleno {
+    background-color: var(--exito);
+}
+
+.texto-ayuda-pass {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    color: var(--texto-secundario);
+}
+
+.texto-error-campo {
+    margin-top: 0.35rem;
+    font-size: 0.8125rem;
+    color: var(--error);
+}
+
+/* ===== Botones y enlaces ===== */
+.boton-principal-terracota {
+    display: inline-block;
+    background-color: var(--terracota-principal);
+    color: #FFFFFF;
+    border: none;
+    border-radius: var(--radio-boton);
+    padding: 0.6rem 1.4rem;
+    font-family: inherit;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.boton-principal-terracota:hover:not(:disabled) {
+    background-color: var(--terracota-oscuro);
+}
+
+.boton-principal-terracota:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.boton-principal-terracota.ancho-total {
+    display: block;
+    width: 100%;
+    padding: 0.7rem;
+    margin-top: 1.25rem;
+}
+
+.acciones-paso-1 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.6rem;
+}
+
+.enlace-volver-login {
+    color: var(--terracota-principal);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.enlace-volver-login:hover {
+    text-decoration: underline;
+}
+
+.contenedor-recuperacion-general button:focus-visible,
+.contenedor-recuperacion-general a:focus-visible {
+    outline: 2px solid var(--terracota-principal);
+    outline-offset: 2px;
+}
+
+/* ===== Paso 2 ===== */
+.icono-circulo {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background-color: #E3ECF6;
+    color: var(--informativo);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+
+.icono-circulo.exito {
+    background-color: #E3F1EA;
+    color: var(--exito);
+}
+
+.icono-circulo.error {
+    background-color: #FBE6E4;
+    color: var(--error);
+}
+
+.caja-alerta-tiempo {
+    background-color: var(--terracota-suave);
+    border: 1px solid #F4D9CC;
+    border-radius: var(--radio-boton);
+    padding: 0.7rem 1rem;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    color: var(--tinta);
+}
+
+.caja-alerta-tiempo strong {
+    font-weight: 700;
+}
+
+.caja-alerta-tiempo.con-boton {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.mensaje-estado-envio {
+    margin: 0.75rem 0 0 0;
+    font-size: 0.875rem;
+    line-height: 1.3;
+}
+
+.mensaje-estado-envio.exito {
+    color: var(--exito);
+}
+
+.mensaje-estado-envio.error {
+    color: var(--error);
+}
+
+/* ===== Mensajes ===== */
+.mensaje-error-global {
+    background-color: #FDF2F2;
+    border: 1px solid var(--error);
+    color: var(--error);
+    padding: 0.7rem 1rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    margin-bottom: 1rem;
+}
+
+.pie-ayuda-recuperacion {
+    max-width: 520px;
+    margin: 1.25rem auto 0 auto;
+    text-align: center;
+    font-size: 0.8125rem;
+    line-height: 1.3rem;
+    color: var(--texto-secundario);
+}
+
+/* ===== Pantallas angostas: texto "PASO X DE 3" en lugar de la barra ===== */
+@media (max-width: 640px) {
+    .contenedor-recuperacion-general {
+        padding: 1.5rem 1rem 2rem;
+    }
+
+    .pasos-recuperacion {
+        display: none;
+    }
+
+    .titulo-superior-recuperacion {
+        display: block;
+    }
+
+    .tarjeta-recuperacion {
+        padding: 1.25rem;
+    }
+
+    .seccion-paso h2 {
+        font-size: 1.5rem;
+        line-height: 1.75rem;
+    }
+
+    .acciones-paso-1 {
+        flex-direction: column-reverse;
+        align-items: stretch;
+        text-align: center;
+    }
+}

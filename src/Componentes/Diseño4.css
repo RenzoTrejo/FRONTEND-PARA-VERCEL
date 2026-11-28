@@ -1,0 +1,1368 @@
+* {
+    box-sizing: border-box;
+  }
+  
+  body {
+    margin: 0;
+    padding: 0;
+    background: #faf9f7;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #29231f;
+  }
+  
+  .ofertas-container {
+    width: 100vw;
+    max-width: none;
+    min-height: 100vh;
+  
+    margin-left: calc(50% - 50vw);
+  
+    padding: 18px 80px 40px;
+  
+    background: #faf9f7;
+  
+    text-align: left;
+  }
+  
+  .ofertas-header {
+    width: 100%;
+    margin-bottom: 8px;
+  }
+  
+  .ofertas-header h1 {
+    margin: 0 0 14px 0;
+    font-size: 30px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: #29231f;
+  }
+  
+  .tabs-ofertas {
+    display: flex;
+    align-items: flex-end;
+    gap: 28px;
+  
+    width: 100%;
+  
+    border-bottom: 1px solid #ddd6d0;
+  
+    margin: 0;
+  }
+  
+  .tabs-ofertas .tab {
+    position: relative;
+  
+    background: transparent;
+    border: none;
+  
+    padding: 0 0 11px;
+  
+    font-size: 16px;
+    font-weight: 600;
+  
+    color: #6f665f;
+  
+    cursor: pointer;
+  }
+  
+  .tabs-ofertas .tab.active {
+    color: #b8552c;
+  }
+  
+  .tabs-ofertas .tab.active::after {
+    content: "";
+  
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+  
+    height: 3px;
+  
+    background: #b8552c;
+  }
+  
+  .subfiltros-contenedor {
+    width: 100%;
+  
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  
+    margin: 9px 0 9px;
+  
+    gap: 20px;
+  }
+  
+  .subfiltros-estado {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  
+    flex-wrap: wrap;
+  }
+  
+  .chip-filtro {
+    background: #ffffff;
+  
+    border: 1px solid #ddd5ce;
+    border-radius: 18px;
+  
+    padding: 8px 16px;
+  
+    font-size: 13px;
+    font-weight: 500;
+  
+    color: #332b26;
+  
+    cursor: pointer;
+  
+    transition: 0.15s ease;
+  }
+  
+  .chip-filtro:hover {
+    border-color: #c96a40;
+  }
+  
+  .chip-filtro.activo {
+    background: #fffaf7;
+  
+    color: #a94e29;
+  
+    border-color: #b8552c;
+    border-width: 1px;
+  }
+  
+  .info-agrupado {
+    flex-shrink: 0;
+  
+    font-size: 13px;
+    color: #746b65;
+  }
+  
+  .lista-avisos-ofertas {
+    display: flex;
+    flex-direction: column;
+  
+    gap: 10px;
+  
+    width: 100%;
+  }
+  
+  .tarjeta-grupo-aviso {
+    width: 100%;
+  
+    background: #ffffff;
+  
+    border: 1px solid #e2dcd6;
+    border-radius: 12px;
+  
+    overflow: hidden;
+  
+    box-shadow: none;
+  }
+  
+  .aviso-info-header {
+    width: 100%;
+  
+    min-height: 60px;
+  
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  
+    padding: 8px 20px;
+  
+    background: #ffffff;
+  
+    margin: 0;
+  }
+  
+  .aviso-info-header-left {
+    display: flex;
+    align-items: center;
+  
+    gap: 16px;
+  
+    min-width: 0;
+  }
+  
+  .aviso-miniatura {
+    width: 63px;
+    height: 47px;
+  
+    flex-shrink: 0;
+  
+    border-radius: 7px;
+  
+    background:
+      repeating-linear-gradient(45deg,
+        #e4e1de 0px,
+        #e4e1de 8px,
+        #f5f3f1 8px,
+        #f5f3f1 16px);
+  }
+  
+  .aviso-info-header h3 {
+    margin: 0 0 3px;
+  
+    font-size: 16px;
+    line-height: 1.25;
+  
+    font-weight: 700;
+  
+    color: #29231f;
+  }
+  
+  .aviso-meta-precios {
+    font-size: 13px;
+    line-height: 1.3;
+  
+    color: #746b65;
+  }
+  .mejor-oferta-banner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+  
+    padding-left: 20px;
+  }
+  
+  .mejor-oferta-banner span {
+    margin-bottom: 1px;
+  
+    font-size: 10px;
+    line-height: 1.2;
+  
+    color: #6e665f;
+  
+    font-weight: 700;
+  
+    letter-spacing: 1px;
+  
+    text-transform: uppercase;
+  }
+  
+  .mejor-oferta-banner strong {
+    font-size: 22px;
+    line-height: 1.1;
+  
+    color: #39804f;
+  
+    font-weight: 700;
+  }
+  
+  .badge-acuerdo-generado {
+    background: #edf6ef;
+  
+    color: #428057;
+  
+    border: none;
+  
+    border-radius: 16px;
+  
+    padding: 7px 13px;
+  
+    font-size: 13px;
+    font-weight: 600;
+  
+    white-space: nowrap;
+  }
+  
+  .filas-ofertas-compradores {
+    display: flex;
+    flex-direction: column;
+  
+    width: 100%;
+  
+    gap: 0;
+  }
+  
+  .fila-oferta-item {
+    width: 100%;
+  
+    min-height: 70px;
+  
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  
+    padding: 10px 20px;
+  
+    background: #ffffff;
+  
+    border: none;
+    border-top: 1px solid #e5dfda;
+  
+    border-radius: 0;
+  
+    box-shadow: none;
+  }
+  .fila-oferta-item:first-child {
+    background: #fffaf6;
+  }
+  
+  .comprador-avatar {
+    width: 38px;
+    height: 38px;
+  
+    flex-shrink: 0;
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    margin-right: 16px;
+  
+    border-radius: 50%;
+  
+    background: #ffffff;
+  
+    border: 1px solid #e2d4ca;
+  
+    color: #a4522d;
+  
+    font-size: 12px;
+    font-weight: 600;
+  }
+  
+  .comprador-detalles {
+    flex: 1;
+  
+    min-width: 0;
+  
+    display: flex;
+    flex-direction: column;
+  
+    gap: 3px;
+  }
+  
+  .comprador-nombre-linea {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+  
+    gap: 5px;
+  }
+  
+  .comprador-nombre-linea strong {
+    font-size: 14px;
+  
+    color: #2d2824;
+  
+    font-weight: 700;
+  }
+  
+  .carrera-tag {
+    padding: 0;
+  
+    background: transparent;
+    border: none;
+  
+    border-radius: 0;
+  
+    color: #756d67;
+  
+    font-size: 13px;
+    font-weight: 400;
+  }
+  .carrera-tag::before {
+    content: "·";
+    margin-right: 5px;
+  
+    color: #8b827b;
+  }
+  
+  .reputacion-estrada {
+    font-size: 13px;
+  
+    color: #756d67;
+  
+    font-weight: 400;
+  }
+  
+  .reputacion-estrada::before {
+    content: "·";
+    margin-right: 5px;
+  
+    color: #8b827b;
+  }
+  
+  .comprador-mensaje {
+    margin: 0;
+  
+    font-size: 12px;
+    line-height: 1.25;
+  
+    color: #756d67;
+  }
+  
+  .oferta-monto-accion {
+    display: flex;
+    align-items: center;
+  
+    gap: 14px;
+  
+    flex-shrink: 0;
+  }
+  
+  .monto-bloque-oferta {
+    min-width: 80px;
+  
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+  
+  .monto-propuesto {
+    font-size: 18px;
+  
+    line-height: 1.1;
+  
+    font-weight: 700;
+  
+    color: #29231f;
+  
+    white-space: nowrap;
+  }
+  
+  .subtext-mejor-oferta {
+    margin-top: 2px;
+  
+    font-size: 10px;
+  
+    color: #39804f;
+  
+    font-weight: 700;
+  }
+  .botones-accion-oferta {
+    display: flex;
+    align-items: center;
+  
+    gap: 8px;
+  
+    flex-shrink: 0;
+  }
+  
+  .btn-aceptar,
+  .btn-contraofertar,
+  .btn-rechazar,
+  .btn-secundario,
+  .btn-ir-acuerdo {
+    height: 36px;
+  
+    padding: 0 14px;
+  
+    border-radius: 7px;
+  
+    font-size: 13px;
+  
+    font-weight: 600;
+  
+    cursor: pointer;
+  
+    white-space: nowrap;
+  }
+  
+  .btn-aceptar {
+    background: #43835d;
+  
+    color: #ffffff;
+  
+    border: 1px solid #43835d;
+  }
+  
+  .btn-aceptar:hover {
+    background: #36734e;
+  }
+  
+  .btn-contraofertar {
+    background: #ffffff;
+  
+    color: #b8552c;
+  
+    border: 1px solid #c56a45;
+  }
+  
+  .btn-contraofertar:hover {
+    background: #fff7f2;
+  }
+  
+  .btn-rechazar {
+    background: #ffffff;
+  
+    color: #b5382f;
+  
+    border: 1px solid #e0d4ce;
+  }
+  
+  .btn-rechazar:hover {
+    background: #fff7f6;
+  }
+  
+  .btn-secundario {
+    background: #ffffff;
+  
+    color: #625b55;
+  
+    border: 1px solid #e0d9d4;
+  }
+  
+  .btn-secundario:hover {
+    background: #faf8f6;
+  }
+  
+  .btn-ir-acuerdo {
+    background: #b85b2f;
+  
+    color: #ffffff;
+  
+    border: 1px solid #b85b2f;
+  }
+  
+  .btn-ir-acuerdo:hover {
+    background: #a94f27;
+  }
+  
+  .badge-estado-oferta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  
+    min-height: 28px;
+  
+    padding: 4px 12px;
+  
+    border-radius: 15px;
+  
+    font-size: 12px;
+  
+    font-weight: 600;
+  
+    white-space: nowrap;
+  }
+  .badge-estado-oferta.enviada {
+    background: #eef3fb;
+    color: #526da5;
+  }
+  .badge-estado-oferta.contraofertada {
+    background: #fff8d9;
+    color: #a47d00;
+  }
+  .badge-estado-oferta.rechazada {
+    background: #f9e9e7;
+    color: #b43c35;
+  }
+  
+  .badge-estado-oferta.aceptada {
+    background: #e7f3ea;
+    color: #43815a;
+  }
+  
+  .badge-estado-oferta.vencida {
+    background: #f0eeeb;
+    color: #746e68;
+  }
+  
+  .tarjeta-oferta-enviada {
+    width: 100%;
+  
+    min-height: 75px;
+  
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  
+    padding: 15px 20px;
+  
+    background: #ffffff;
+  
+    border: 1px solid #e2dcd6;
+  
+    border-radius: 10px;
+  
+    box-shadow: none;
+  }
+  .tarjeta-oferta-enviada .btn-aceptar {
+    background-color: #C1562E !important;
+    color: #FFFFFF !important;
+    border: none !important;
+  }
+  .info-aviso-enviado {
+    flex: 1;
+  
+    display: flex;
+    flex-direction: column;
+  
+    gap: 4px;
+  }
+  .aviso-enviado-izquierda {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: 1;
+    min-width: 0;
+  }
+  
+  .info-aviso-enviado h3 {
+    margin: 0;
+  
+    font-size: 16px;
+  
+    color: #29231f;
+  }
+  
+  .vendedor-sub {
+    margin: 0;
+  
+    font-size: 13px;
+  
+    color: #756d67;
+  }
+  
+  .detalle-monto-accion-enviada {
+    display: flex;
+    align-items: center;
+  
+    gap: 14px;
+  
+    flex-shrink: 0;
+  }
+  
+  .monto-bloque {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+  
+  .monto-principal {
+    font-size: 18px;
+  
+    font-weight: 700;
+  
+    color: #29231f;
+  }
+  
+  .precio-referencia {
+    font-size: 11px;
+  
+    color: #756d67;
+  }
+  
+  @media (max-width: 1200px) {
+  
+    .ofertas-container {
+      padding-left: 40px;
+      padding-right: 40px;
+    }
+  
+    .info-agrupado {
+      display: none;
+    }
+  
+    .fila-oferta-item {
+      align-items: flex-start;
+    }
+  
+    .oferta-monto-accion {
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+  }
+  
+  
+  @media (max-width: 850px) {
+  
+    .ofertas-container {
+      padding: 20px;
+    }
+  
+    .subfiltros-contenedor {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  
+    .aviso-info-header {
+      align-items: flex-start;
+      gap: 15px;
+    }
+  
+    .mejor-oferta-banner {
+      align-items: flex-end;
+    }
+  
+    .fila-oferta-item {
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+  
+    .comprador-detalles {
+      width: calc(100% - 54px);
+    }
+  
+    .oferta-monto-accion {
+      width: 100%;
+      justify-content: flex-end;
+    }
+  }
+  .mensajes-ofertas {
+    width: 100%;
+  
+    display: grid;
+  
+    grid-template-columns: 1fr 1fr;
+  
+    gap: 28px;
+  
+    margin-top: 24px;
+  }
+  .mensaje-reglas {
+    min-height: 102px;
+  
+    display: flex;
+    align-items: flex-start;
+  
+    padding: 18px 20px;
+  
+    background: #f7ede3;
+  
+    border: 1px solid #eadbce;
+  
+    border-radius: 9px;
+  
+    font-size: 15px;
+  
+    line-height: 23px;
+  
+    color: #29231f;
+  }
+  
+  .mensaje-reglas strong {
+    margin-right: 4px;
+  }
+  
+  .mensajes-derecha {
+    display: flex;
+  
+    flex-direction: column;
+  
+    gap: 12px;
+  }
+  
+  .mensaje-exito {
+    min-height: 45px;
+  
+    display: flex;
+  
+    align-items: center;
+  
+    padding: 10px 16px;
+  
+    background: #eaf4ed;
+  
+    border: 1px solid #57946d;
+  
+    border-radius: 7px;
+  
+    font-size: 14px;
+  
+    line-height: 20px;
+  
+    color: #29231f;
+  }
+  
+  .mensaje-exito strong {
+    color: #43815a;
+  
+    margin-right: 4px;
+  }
+  
+  .mensaje-retirada {
+    min-height: 45px;
+  
+    display: flex;
+  
+    align-items: center;
+  
+    padding: 10px 16px;
+  
+    background: #ffffff;
+  
+    border: 1px solid #ddd6d0;
+  
+    border-radius: 7px;
+  
+    font-size: 14px;
+  
+    line-height: 20px;
+  
+    color: #29231f;
+  }
+  
+  .mensaje-retirada strong {
+    margin-right: 4px;
+  }
+  
+  
+  @media (max-width: 900px) {
+  
+    .mensajes-ofertas {
+      grid-template-columns: 1fr;
+  
+      gap: 12px;
+    }
+  
+  }
+  .hilo-breadcrumb-texto {
+    font-size: 12px;
+    color: #756d67;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  
+  .hilo-breadcrumb-final {
+    color: #29231f;
+    font-weight: 500;
+  }
+  
+  .hilo-grid-layout {
+    display: grid;
+    grid-template-columns: 1fr 310px;
+    gap: 20px;
+  }
+  
+  .hilo-chat-box {
+    background: #ffffff;
+    border: 1px solid #e2dcd6;
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .hilo-header-interno {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #f0eae4;
+  }
+  
+  .hilo-titulo-negociacion {
+    margin: 0 0 4px 0;
+    font-size: 18px;
+    color: #29231f;
+    font-weight: 700;
+  }
+  
+  .hilo-subtitulo-fecha {
+    margin: 0;
+    font-size: 12px;
+    color: #756d67;
+  }
+  
+  .hilo-estado-badge {
+    background: #fef8f0;
+    color: #b8621b;
+    padding: 5px 12px;
+    border-radius: 16px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid #f9e3cd;
+  }
+  
+  .chat-mensajes-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .mensaje-fila {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+  }
+  
+  .mensaje-fila.izquierda {
+    align-self: flex-start;
+  }
+  
+  .mensaje-fila.derecha {
+    align-self: flex-end;
+  }
+  
+  .avatar-chat {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 12px;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+  
+  .avatar-chat.recibido {
+    background: #f7ede3;
+    color: #8c4327;
+  }
+  
+  .avatar-chat.propio {
+    background: #b95c3d;
+    color: #ffffff;
+  }
+  
+  .burbuja-mensaje {
+    flex: 1;
+    border-radius: 8px;
+    padding: 14px 18px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+  }
+  
+  .burbuja-mensaje.recibido {
+    background: #ffffff;
+    border: 1px solid #e2dcd6;
+  }
+  
+  .burbuja-mensaje.propio {
+    background: #fdf8f4;
+    border: 1px solid #ebd8cb;
+  }
+  
+  .burbuja-mensaje.vigente {
+    background: #fefcf8;
+    border: 2px solid #b8621b;
+  }
+  
+  .mensaje-cabecera-fila {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  
+  .mensaje-info-izquierda {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .mensaje-nombre-usuario {
+    font-size: 13px;
+    color: #29231f;
+  }
+  
+  .badge-tipo-enviada {
+    background: #e9ecef;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+    color: #495057;
+    font-weight: 600;
+  }
+  
+  .badge-tipo-contraoferta {
+    background: #fdf3e7;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+    color: #b8621b;
+    font-weight: 600;
+  }
+  .breadcrumb-btn-volver {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    color: #29231f !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    cursor: pointer !important;
+    box-shadow: none !important;
+    outline: none !important;
+    text-decoration: none !important;
+    font-family: inherit !important;
+  }
+  
+  .breadcrumb-btn-volver:hover {
+    text-decoration: underline !important;
+    color: #b8621b !important;
+  }
+  
+  .mensaje-hora {
+    font-size: 11px;
+    color: #756d67;
+  }
+  
+  .mensaje-monto-grande {
+    font-size: 18px;
+    font-weight: bold;
+    color: #29231f;
+    margin-bottom: 4px;
+  }
+  
+  .mensaje-monto-subtext {
+    font-size: 12px;
+    font-weight: normal;
+    color: #756d67;
+  }
+  
+  .mensaje-texto-cuerpo {
+    margin: 0;
+    font-size: 13px;
+    color: #4a403a;
+  }
+  
+  .hilo-footer-acciones {
+    padding-top: 16px;
+    border-top: 1px solid #f0eae4;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .hilo-footer-leyenda {
+    font-size: 12px;
+    color: #756d67;
+  }
+  
+  .btn-accion-verde {
+    background: #386641;
+    color: #ffffff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  
+  .btn-accion-contraoferta {
+    background: #ffffff;
+    color: #b95c3d;
+    border: 1px solid #b95c3d;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  
+  .btn-accion-rojo {
+    background: #ffffff;
+    color: #c92a2a;
+    border: 1px solid #e2dcd6;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  
+  .hilo-sidebar-paneles {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  
+  .panel-card {
+    background: #ffffff;
+    border: 1px solid #e2dcd6;
+    border-radius: 8px;
+    padding: 14px;
+  }
+  
+  .panel-titulo {
+    margin: 0 0 10px 0;
+    font-size: 11px;
+    color: #756d67;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  
+  .imagen-placeholder-aviso {
+    height: 120px;
+    background: #f2ece4;
+    border-radius: 6px;
+    margin-bottom: 10px;
+  }
+  
+  .panel-aviso-titulo {
+    margin: 0 0 4px 0;
+    font-size: 14px;
+    color: #29231f;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  
+  .panel-aviso-precio {
+    margin: 0 0 4px 0;
+    font-size: 16px;
+    font-weight: bold;
+    color: #29231f;
+  }
+  
+  .panel-aviso-meta {
+    font-size: 11px;
+    color: #756d67;
+  }
+  
+  .contraparte-info-flex {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  
+  .contraparte-link-perfil {
+    color: #b95c3d;
+    font-size: 12px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  
+  .resumen-fila-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 6px;
+    color: #756d67;
+  }
+  
+  .resumen-fila-valor {
+    font-weight: 600;
+    color: #29231f;
+  }
+  
+  .resumen-fila-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    padding-top: 8px;
+    border-top: 1px solid #e2dcd6;
+    color: #29231f;
+    font-weight: bold;
+  }
+  
+  .resumen-valor-naranja {
+    color: #b8621b;
+  }
+  
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+  }
+  
+  .modal-content-box {
+    background: #fff;
+    padding: 24px;
+    border-radius: 12px;
+    width: 440px;
+    position: relative;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  }
+  
+  .modal-content-box.ancho {
+    width: 460px;
+  }
+  
+  .modal-btn-cerrar {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: none;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  
+  .modal-caja-aviso {
+    background: #f9f9f9;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+    border: 1px solid #e2dcd6;
+  }
+  
+  .modal-precios-flex {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 8px;
+    color: #444;
+  }
+  
+  .modal-label-input {
+    display: block;
+    font-size: 11px;
+    font-weight: bold;
+    color: #756d67;
+    margin-bottom: 4px;
+    margin-top: 12px;
+  }
+  
+  .modal-input-base {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 16px;
+    font-weight: bold;
+    background: #ffffff;
+    color: #000000;
+    border: 1px solid #e2dcd6;
+  }
+  
+  .modal-input-error {
+    border: 1.5px solid #c92a2a;
+  }
+  
+  .modal-texto-error {
+    font-size: 11px;
+    color: #c92a2a;
+    display: block;
+    margin-top: 4px;
+  }
+  
+  .modal-alerta-roja {
+    background: #fff5f5;
+    border: 1px solid #f8d7da;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    color: #c92a2a;
+    margin-top: 10px;
+  }
+  
+  .modal-textarea-base {
+    width: 100%;
+    padding: 8px;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #000000;
+    border: 1px solid #e2dcd6;
+    box-sizing: border-box;
+    resize: none;
+  }
+  
+  .modal-alerta-naranja {
+    background: #fdf8f4;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    color: #b8621b;
+    margin: 12px 0;
+    border: 1px solid #ebd8cb;
+  }
+  
+  .modal-botones-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  
+  .modal-btn-cancelar {
+    background: none;
+    border: none;
+    color: #b8621b;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 8px 16px;
+  }
+  
+  .modal-btn-enviar {
+    background: #b8621b;
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  
+  .modal-btn-deshabilitado {
+    background: #ccc;
+    cursor: not-allowed;
+  }
+  
+  .grid-tres-columnas {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+  
+  .caja-columna-gris {
+    background: #f5f5f5;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #e2dcd6;
+  }
+  
+  .caja-columna-activa {
+    background: #fff;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1.5px solid #b8621b;
+  }
+  
+  .barra-progreso-contenedor {
+    margin-bottom: 16px;
+    padding: 0 8px;
+  }
+  
+  .barra-progreso-linea {
+    height: 6px;
+    background: #d4a373;
+    border-radius: 3px;
+    position: relative;
+    margin: 20px 0 8px 0;
+  }
+  
+  .punto-indicador-1 {
+    position: absolute;
+    left: 30%;
+    top: -6px;
+    width: 14px;
+    height: 14px;
+    background: #457b9d;
+    border-radius: 50%;
+    border: 2px solid #fff;
+  }
+  
+  .punto-indicador-2 {
+    position: absolute;
+    left: 55%;
+    top: -6px;
+    width: 14px;
+    height: 14px;
+    background: #b8621b;
+    border-radius: 50%;
+    border: 2px solid #fff;
+  }
+.ofertas-container {
+    min-height: calc(100vh - 200px); /* Ajusta según la altura de tu header y footer */
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .layout-main {
+    min-height: 75vh;
+  }
